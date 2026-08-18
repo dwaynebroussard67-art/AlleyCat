@@ -1,0 +1,22 @@
+# Unreal
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.VC.db
+*.opensdf
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+
+# Build output from the standalone harness
+/tmp/alleycat/
+*.o
+*.out
+
+# Doc pipeline scratch
+_pass1.pdf
+__pycache__/

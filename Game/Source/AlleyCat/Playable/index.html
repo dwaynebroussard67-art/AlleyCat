@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLEY CAT — Eight Lives Wasted, One Soul Saved</title>
+<style>
+:root{
+  --night:#0C1114; --panel:#12181C; --ink:#E9EEF0; --dim:#8496A0;
+  --ember:#C8641E; --ember-lt:#E8B15E; --teal:#2E6C77; --teal-lt:#7FB3BC;
+  --warn:#8C2F13; --rule:#222C32;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--night); color:var(--ink);
+  font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  display:flex; justify-content:center; padding:0;
+  -webkit-font-smoothing:antialiased;
+}
+#wrap{width:100%; max-width:1180px; display:grid; grid-template-columns:1fr 300px;
+  gap:0; min-height:100vh}
+@media(max-width:900px){#wrap{grid-template-columns:1fr}}
+
+/* ---- header ---- */
+header{grid-column:1/-1; padding:20px 30px 14px; border-bottom:1px solid var(--rule);
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  background:linear-gradient(180deg,#0d1418,#0C1114)}
+h1{font-size:23px; letter-spacing:.16em; font-weight:800; color:#fff}
+.sub{color:var(--dim); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase}
+#chapline{margin-left:auto; font-size:11.5px; letter-spacing:.1em; color:var(--ember-lt);
+  text-transform:uppercase; text-align:right}
+#chapline b{display:block; color:var(--dim); font-weight:400; letter-spacing:.08em}
+
+/* ---- stage ---- */
+main{padding:30px 34px 60px; min-height:0}
+#district{font-size:11px; letter-spacing:.22em; color:var(--teal-lt);
+  text-transform:uppercase; margin-bottom:20px}
+#speaker{font-size:12.5px; color:var(--ember); letter-spacing:.06em;
+  margin-bottom:12px; font-style:italic}
+#lines p{margin-bottom:15px; max-width:64ch; font-size:16.5px; line-height:1.68}
+#lines p.sys{color:var(--ember-lt); font-weight:700; letter-spacing:.2em;
+  font-size:13px; border-left:3px solid var(--ember); padding-left:12px}
+
+/* montage */
+#montage{margin:22px 0; border:1px solid var(--rule); background:#080B0D; padding:0}
+#montage .frame{padding:11px 16px; border-bottom:1px solid #161d21;
+  font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--teal-lt);
+  animation:fade .5s both}
+#montage .frame:last-child{border-bottom:0}
+#montage.black{height:150px; display:flex; align-items:center; justify-content:center;
+  color:#2a3439; font-size:12px; letter-spacing:.28em}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---- options ---- */
+#options{margin-top:30px; display:flex; flex-direction:column; gap:11px; max-width:70ch}
+button.opt{
+  text-align:left; background:var(--panel); color:var(--ink);
+  border:1px solid var(--rule); border-left:3px solid var(--teal);
+  padding:14px 17px; cursor:pointer; font:inherit; transition:.14s;
+}
+button.opt:hover{border-left-color:var(--ember); background:#171f24; transform:translateX(3px)}
+button.opt .lab{font-weight:700; font-size:15px; display:block}
+button.opt .hint{color:var(--dim); font-size:12.5px; margin-top:5px; display:block;
+  line-height:1.5}
+button.opt.danger{border-left-color:var(--warn)}
+button.opt.self{border-left-color:var(--ember-lt)}
+
+/* ---- finale ---- */
+#finale{margin-top:26px}
+#finale .nothing{margin-top:20px; padding:18px; border:1px dashed #23303a;
+  color:#3d4d57; font-size:12.5px; letter-spacing:.06em; text-align:center}
+
+/* ---- sidebar ---- */
+aside{border-left:1px solid var(--rule); padding:30px 22px; background:#0a0f12;
+  font-size:12.5px}
+@media(max-width:900px){aside{border-left:0; border-top:1px solid var(--rule)}}
+aside h2{font-size:10px; letter-spacing:.2em; color:var(--dim); text-transform:uppercase;
+  margin:22px 0 9px; font-weight:600}
+aside h2:first-child{margin-top:0}
+.row{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #141a1e}
+.row .k{color:var(--dim)}
+.row .v{font-weight:700}
+.tier-Cold{color:#7d8f99}.tier-Warm{color:var(--teal-lt)}
+.tier-Hot{color:var(--ember-lt)}.tier-Sailing{color:#fff}
+.read-Dangerous{color:#D2603F}.read-Untouchable{color:#B9A06A}
+.read-Unreadable{color:var(--teal-lt)}.read-Known{color:#fff}.read-Useful{color:var(--dim)}
+#band{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
+.stone{width:20px;height:20px;border-radius:50%;border:1px solid #2a373d;background:#141c21}
+.stone.set{background:radial-gradient(circle at 32% 30%,#fff,#7fa8b3 55%,#2b4d55);
+  border-color:#5d8791}
+.stone.empty{border-style:dashed; border-color:#3a4b53}
+.etch{font-size:11px; color:var(--ember-lt); margin-top:9px; line-height:1.7;
+  letter-spacing:.05em}
+.note{color:#5c6b74; font-size:11px; line-height:1.6; margin-top:8px; font-style:italic}
+#yieldbar{height:4px; background:#151d21; margin-top:6px}
+#yieldbar div{height:100%; background:var(--teal-lt); transition:.4s}
+
+/* ---- ending ---- */
+#ending{padding:44px 34px; max-width:70ch}
+#ending h2{font-size:12px; letter-spacing:.3em; color:var(--ember);
+  text-transform:uppercase; margin-bottom:18px}
+#ending .big{font-size:34px; font-weight:800; letter-spacing:.05em; margin-bottom:22px;
+  color:#fff}
+#ending p{font-size:16px; line-height:1.72; color:#c6d1d6; margin-bottom:18px}
+#ending .verse{margin-top:32px; padding-top:22px; border-top:1px solid var(--rule);
+  font-style:italic; color:var(--teal-lt); font-size:17px}
+button.restart{margin-top:28px; background:transparent; color:var(--dim);
+  border:1px solid var(--rule); padding:11px 20px; cursor:pointer; font:inherit;
+  letter-spacing:.1em; font-size:12px; text-transform:uppercase}
+button.restart:hover{color:#fff; border-color:var(--ember)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>ALLEY CAT</h1>
+    <span class="sub">Eight Lives Wasted — One Soul Saved</span>
+    <div id="chapline"></div>
+  </header>
+
+  <main>
+    <div id="stage">
+      <div id="district"></div>
+      <div id="speaker"></div>
+      <div id="lines"></div>
+      <div id="montage" class="hidden"></div>
+      <div id="options"></div>
+      <div id="finale" class="hidden"></div>
+    </div>
+    <div id="ending" class="hidden"></div>
+  </main>
+
+  <aside>
+    <h2>Momentum</h2>
+    <div class="row"><span class="k">Tier</span><span class="v" id="mom"></span></div>
+    <div class="row"><span class="k">Chain</span><span class="v" id="chain"></span></div>
+    <div class="note" id="momnote"></div>
+
+    <h2>The Collar</h2>
+    <div id="band"></div>
+    <div class="etch" id="etch"></div>
+    <div class="row" style="margin-top:10px">
+      <span class="k">The city reads</span><span class="v" id="read"></span>
+    </div>
+    <div class="row"><span class="k">Information</span><span class="v" id="yield"></span></div>
+    <div id="yieldbar"><div></div></div>
+    <div class="note" id="readnote"></div>
+
+    <h2>What it cost</h2>
+    <div class="row"><span class="k">Scars</span><span class="v" id="scars"></span></div>
+    <div class="row"><span class="k">Voice</span><span class="v" id="voice"></span></div>
+    <div class="note">Damage is permanent. Alley's narration is mixed from
+      three hardness registers, selected by cumulative violence.</div>
+  </aside>
+</div>
+
+<script>
+const sid = 'p' + Math.random().toString(36).slice(2,9);
+let state = null, waitTimer = null;
+
+const $ = id => document.getElementById(id);
+
+async function api(path, extra=''){
+  const r = await fetch(`${path}?sid=${sid}${extra}`);
+  state = await r.json();
+  render();
+}
+
+function momNote(t){
+  return ({
+    Cold:"Grounded. Enforcers can path straight to you and the Cornered check is live.",
+    Warm:"Moving. Pursuit has lost its direct-path solutions.",
+    Hot:"You cannot be caught. Nothing in this city can solve for you right now.",
+    Sailing:"Wind and score only. This is where he talks to himself."
+  })[t] || "";
+}
+function readNote(r){
+  return ({
+    Unreadable:"Nobody knows which script to run on you. Uncertainty produces honesty — this is the best state in the game.",
+    Useful:"They want something. What they tell you is transactional, and often false.",
+    Untouchable:"They defer and clear a path. Nobody tells the truth to power.",
+    Dangerous:"Doors close ahead of you. The city closes behind you.",
+    Known:"He used your name, not your title."
+  })[r] || "";
+}
+
+function render(){
+  if(!state) return;
+  const s = state;
+
+  $('chapline').innerHTML = `Chapter ${s.chapter} — ${s.chapterTitle}<b>${s.district}</b>`;
+
+  // sidebar
+  $('mom').textContent = s.momentum;
+  $('mom').className = 'v tier-' + s.momentum;
+  $('chain').textContent = s.chain;
+  $('momnote').textContent = momNote(s.momentum);
+  $('read').textContent = s.read;
+  $('read').className = 'v read-' + s.read;
+  $('yield').textContent = s.yield + ' / 100';
+  $('yieldbar').firstElementChild.style.width = s.yield + '%';
+  $('readnote').textContent = readNote(s.read);
+  $('scars').textContent = s.scars;
+  $('voice').textContent = s.voice;
+
+  const band = $('band'); band.innerHTML = '';
+  for(let i=0;i<9;i++){
+    const d = document.createElement('div');
+    const filled = i < (9 - s.unetched);
+    d.className = 'stone ' + (filled ? 'set' : (i===8 ? 'empty' : 'empty'));
+    band.appendChild(d);
+  }
+  $('etch').textContent = s.etched.length
+    ? 'ETCHED: ' + s.etched.join(' · ')
+    : 'Nothing etched. Nine settings still open.';
+
+  // ending takes over the stage
+  if(s.ending && s.ending !== 'None'){
+    $('stage').classList.add('hidden');
+    const e = $('ending'); e.classList.remove('hidden');
+    e.innerHTML = `
+      <h2>Chapter Nine — One Soul Saved</h2>
+      <div class="big">${s.ending.toUpperCase()}</div>
+      <p>${s.endingText}</p>
+      <div class="verse">"Eight lives wasted. One soul saved."</div>
+      <button class="restart" onclick="restart()">Play again</button>`;
+    return;
+  }
+
+  $('stage').classList.remove('hidden');
+  $('ending').classList.add('hidden');
+
+  $('district').textContent = s.district;
+  $('speaker').textContent = s.speaker;
+  $('speaker').style.display = s.speaker ? 'block' : 'none';
+
+  const L = $('lines'); L.innerHTML = '';
+  s.lines.forEach(t=>{
+    if(!t) return;
+    const p = document.createElement('p');
+    if(t.startsWith('[')){ p.className='sys'; }
+    p.textContent = t;
+    L.appendChild(p);
+  });
+
+  // montage
+  const M = $('montage');
+  if(s.kind === 'nine'){
+    M.classList.remove('hidden');
+    if(s.montageBlack){
+      M.className = 'black';
+      M.textContent = 'HELD BLACK';
+    } else {
+      M.className = '';
+      M.innerHTML = '';
+      s.montage.forEach((f,i)=>{
+        const d = document.createElement('div');
+        d.className='frame'; d.textContent = f;
+        d.style.animationDelay = (i*0.28)+'s';
+        M.appendChild(d);
+      });
+    }
+  } else {
+    M.classList.add('hidden');
+  }
+
+  // options
+  const O = $('options'); O.innerHTML = '';
+  const F = $('finale');
+
+  if(s.kind === 'finale'){
+    F.classList.remove('hidden');
+    F.innerHTML = '';
+    s.options.forEach(o=>O.appendChild(mkBtn(o)));
+    const n = document.createElement('div');
+    n.className = 'nothing';
+    n.textContent = 'The Corso is closing. Nothing else is on the screen.';
+    F.appendChild(n);
+    startWaiting();
+  } else {
+    F.classList.add('hidden');
+    stopWaiting();
+    s.options.forEach(o=>O.appendChild(mkBtn(o)));
+    if(!s.options.length && !s.over){
+      O.appendChild(mkBtn({id:'', label:'Continue', hint:''}));
+    }
+  }
+}
+
+function mkBtn(o){
+  const b = document.createElement('button');
+  b.className = 'opt';
+  if(o.id==='fight') b.className += ' danger';
+  if(o.id==='take' && /self-applied|Self-applied/.test(o.hint)) b.className += ' self';
+  b.innerHTML = `<span class="lab">${o.label}</span>` +
+    (o.hint ? `<span class="hint">${o.hint}</span>` : '');
+  b.onclick = ()=>{ stopWaiting(); api('/api/choose', '&id='+encodeURIComponent(o.id)); };
+  return b;
+}
+
+// The Stay ending: no prompt, no glyph. Just the absence of input.
+function startWaiting(){
+  if(waitTimer) return;
+  waitTimer = setInterval(async ()=>{
+    const r = await fetch(`/api/wait?sid=${sid}&dt=0.25`);
+    const s = await r.json();
+    if(s.ending && s.ending !== 'None'){ stopWaiting(); state = s; render(); }
+  }, 250);
+}
+function stopWaiting(){ if(waitTimer){ clearInterval(waitTimer); waitTimer = null; } }
+
+function restart(){ stopWaiting(); api('/api/new'); }
+
+api('/api/new');
+</script>
+</body>
+</html>
