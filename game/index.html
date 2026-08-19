@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ALLEY CAT — The Street</title>
+<style>
+*{margin:0;padding:0}
+body{background:#0a0e12;overflow:hidden;font-family:system-ui,sans-serif}
+html,body{width:100%;height:100%}
+canvas{display:block}
+#ti{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(12,17,20,0.97);pointer-events:none}
+#ti .m{font-size:56px;font-weight:800;color:#fff;letter-spacing:4px;text-shadow:0 0 35px rgba(200,100,30,0.25)}
+#ti .s{font-size:15px;color:#e8b15e;font-style:italic;margin:12px 0}
+#ti .p{font-size:11px;color:#5a6570;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+#collar,#mom,#rd{position:absolute;background:rgba(12,17,20,0.85);border:1px solid #2c3940;border-radius:6px;padding:6px 10px;font-size:9px;color:#5a6570;pointer-events:none}
+#collar{top:12px;left:12px;min-width:100px}
+#mom{top:12px;left:50%;transform:translateX(-50%);min-width:140px;text-align:center}
+#rd{top:12px;right:12px;text-align:right;min-width:80px}
+#slots{display:flex;gap:2px;margin:3px 0}
+.s{width:11px;height:11px;border:1px solid #3a4a52;border-radius:2px;background:rgba(255,255,255,0.03)}
+.s.f{background:#c8641e;border-color:#e8b15e}
+.s.e{border-color:#e8b15e;box-shadow:0 0 6px rgba(232,177,94,0.5)}
+#cn{font-size:10px;color:#e8b15e;font-weight:600;min-height:14px}
+#mf{height:100%;width:0%;background:#5a6570;border-radius:2px}
+#mb{width:100%;height:4px;background:#1a232a;border-radius:2px;overflow:hidden;margin:3px 0}
+#mt{font-size:9px;font-weight:700}
+#rv{font-size:10px;color:#afc0c6;font-weight:600}
+#dlg{position:absolute;bottom:40px;left:8%;right:8%;background:rgba(12,17,20,0.94);border:1px solid #2c3940;border-radius:10px;padding:14px 18px;pointer-events:none}
+#dlg .sp{font-size:11px;font-weight:700;color:#e8b15e;margin-bottom:3px}
+#dlg .tx{font-size:13px;color:#d0d9de;line-height:1.5}
+#dlg .ct{font-size:9px;color:#5a6570;margin-top:5px;text-align:right}
+#cor{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+#cor .t{font-size:28px;font-weight:800;color:#8c2f13;letter-spacing:5px;text-shadow:0 0 25px rgba(140,47,19,0.5)}
+#cor .s{font-size:10px;color:#8496a0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="collar"><div>COLLAR</div><div id="slots"></div><div id="cn">---</div></div>
+<div id="mom"><div>MOMENTUM</div><div id="mb"><div id="mf"></div></div><div id="mt">COLD</div></div>
+<div id="rd"><div>READ</div><div id="rv">Unreadable</div></div>
+<div id="dlg" class="hide"><div class="sp" id="dsp"></div><div class="tx" id="dtx"></div><div class="ct">[SPACE]</div></div>
+<div id="cor" class="hide"><div class="t">CORNERED</div><div class="s">Zero · No escape</div></div>
+<div id="ti"><div class="m">ALLEY CAT</div><div class="s">Eight Lives Wasted — One Soul Saved</div><div class="p">Press SPACE or ENTER to begin</div></div>
+<script src="game.js"></script>
+</body>
+</html>
