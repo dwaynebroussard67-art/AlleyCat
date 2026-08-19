@@ -172,7 +172,7 @@ for label, text, font in _probe.CANVAS_STRINGS:
 
 # ------------------------------------------------------- T7 art existence
 import os as _os
-_ART = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "art")
+_ART = _os.path.dirname(_os.path.abspath(__file__))
 for idx, (kind, payload) in enumerate(content.BLOCKS):
     if kind == "img":
         fp = _os.path.join(_ART, payload[0])

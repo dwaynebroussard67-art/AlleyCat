@@ -34,8 +34,8 @@ def Paragraph(text, style, **kw):
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ART = os.path.join(os.path.dirname(HERE), "art")
-OUT = os.path.join(os.path.dirname(HERE), "ALLEY_CAT_Game_Design_Document.pdf")
+ART = HERE
+OUT = os.path.join(HERE, "ALLEY_CAT_Game_Design_Document.pdf")
 
 # ---------------------------------------------------------------- fonts
 DJ = "/usr/share/fonts/truetype/dejavu"
